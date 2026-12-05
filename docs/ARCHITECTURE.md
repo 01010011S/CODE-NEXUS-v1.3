@@ -1,3 +1,3 @@
 # Architecture
 
-The app uses React, TypeScript and Vite with feature-oriented folders. Zustand manages demo state. Mock data is isolated from UI components and service interfaces can replace it with future Supabase-backed implementations.
+The app uses React, TypeScript and Vite with feature-oriented folders. Zustand manages persisted demo state, including participation records, task status, comparison selections and profile privacy. The Home page composes the recommendation carousel, combined filters and opportunity listings; matching logic is kept in `src/utils/matching.ts`. Progress charts derive from task and participation state and are lazy-loaded. Profile preview renders only fields enabled by the user's privacy preferences. Mock data is isolated from UI components so a future service layer can replace it without connecting Supabase in this demo.

@@ -25,6 +25,9 @@ export type Hackathon = {
   registrationUrl: string
   sourceUrl: string
   verified: string
+  addedAt?: string
+  educationFields?: string[]
+  experienceRequired?: number
   ineligible?: boolean
 }
 
@@ -38,6 +41,52 @@ export type Task = {
   assignee: string
   deadline: string
   comments: string[]
+  completedAt?: string
+}
+
+export type Participation = {
+  id: string
+  hackathonId: string
+  teamId?: string
+  type: 'Individual' | 'Team'
+  status: 'active' | 'completed'
+}
+
+export type PrivacySettings = {
+  phone: boolean
+  whatsapp: boolean
+  email: boolean
+  age: boolean
+  education: boolean
+  participationHistory: boolean
+  xp: boolean
+  socialLinks: boolean
+}
+
+export type Profile = {
+  name: string
+  email: string
+  phone: string
+  whatsapp: string
+  age: string
+  college: string
+  course: string
+  branch: string
+  semester: string
+  skills: string[]
+  interests: string[]
+  specializations: string[]
+  bio: string
+  github: string
+  linkedin: string
+  instagram: string
+  xp: number
+  preferredMode: 'Online' | 'Offline' | 'Hybrid'
+  previousHackathons: number
+  pastHackathons: string[]
+  projects: string[]
+  privacy: PrivacySettings
+  proficiency: Record<string, number>
 }
 
 export type Team = {

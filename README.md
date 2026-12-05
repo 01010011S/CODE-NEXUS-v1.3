@@ -1,38 +1,6 @@
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 # Code Nexus
 
-Frontend-only MVP for discovering hackathons, building teams and tracking student projects.
+Code Nexus is a frontend-only student hackathon workspace for discovering opportunities, finding teammates and tracking project progress.
 
 ## Run locally
 
@@ -41,15 +9,35 @@ npm install
 npm run dev
 ```
 
-Open the local Vite URL. Demo login:
+Demo sign-in:
 
 - Email: `demo@codenexus.app`
 - Password: `Demo@123`
 
-## Build
+Build and lint:
 
 ```bash
 npm run build
+npm run lint
 ```
 
-The prototype uses local Zustand state persisted in the browser. It does not connect to a database or send email or WhatsApp messages.
+## Prototype features
+
+- **Home:** Five profile-matched hackathon recommendations, an animated carousel, combined filters, sorting and saved/compare/official-registration actions.
+- **Compare:** Persistent side-by-side comparison for up to four hackathons.
+- **Teams and tasks:** Demo team requests, per-hackathon Kanban boards and task status tracking.
+- **My Progress:** Participation-based project cards and live task analytics.
+- **My Profile:** Portfolio editing, skill proficiency, privacy controls and a public profile preview.
+
+Demo state is stored in this browser through Zustand persistence. This app makes no database or messaging integrations. Hackathon registration opens the organizer's external website.
+
+## Project structure
+
+- `src/features/home` — recommendation carousel and discovery home
+- `src/features/hackathons` — hackathon cards, filters and comparison actions
+- `src/features/progress` — project summaries and state-derived charts
+- `src/features/profile` — portfolio, privacy controls and profile preview
+- `src/data` — realistic mock records
+- `src/store` — shared persisted demo state
+- `src/utils` — profile matching
+- `docs` — product and integration notes
